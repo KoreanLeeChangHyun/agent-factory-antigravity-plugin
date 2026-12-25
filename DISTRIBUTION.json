@@ -1,7 +1,7 @@
 {
   "generatedBy": "distribution/port.py",
   "host": "antigravity",
-  "version": "1.0.32",
+  "version": "1.0.33",
   "source": "https://github.com/KoreanLeeChangHyun/agent-factory-plugin-source",
-  "sourceCommit": "4ae6a2969f4ce6fa216dd02be7815dbf62141f10"
+  "sourceCommit": "e49a5f5672eb99299a0da73bec9b0a1bb962305e"
 }

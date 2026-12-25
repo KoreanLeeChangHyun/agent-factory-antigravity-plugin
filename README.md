@@ -3,24 +3,26 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Agent Factory is an Antigravity CLI (`agy`) plugin for Human-directed software delivery. It
-provides four Skills: `agent` for managed Work and Verification execution, `convention` for
-shared project rules, `document` for authoring and synchronizing project documents, and
-`tool`, a catalog of the plugin scripts and the Skill that owns each one.
+provides five Skills: `agent` for managed Work and Verification execution, `convention` for
+shared project rules, `document` for authoring and synchronizing project documents, `structure`
+for domain-split directories that parallel agents can own, and `tool`, a catalog of
+the plugin scripts and the Skill that owns each one.
 
-Version: `1.0.32`
+Version: `1.0.33`
 
 ## How it works
 
-![You talk only to the Conductor. It writes a work request; performers carry it out and write a work report; the Conductor compares the report with the Done criteria before it answers you. A Verifier checks the work only when you ask.](https://raw.githubusercontent.com/KoreanLeeChangHyun/agent-factory-vscode-extension/main/static/images/readme-conductor.png)
+![You talk to an owner. For delegated work it writes a work request; helpers carry it out and write a work report; the owner compares the report with the Done criteria before it answers you. A verification helper checks the work only when you ask.](https://raw.githubusercontent.com/KoreanLeeChangHyun/agent-factory-vscode-extension/main/static/images/readme-conductor.png)
 
-- The **Conductor** (Main) converses, plans and routes. By default it delegates every change and
-  research task to a performer: **Expert** (`work`), **Worker** (`workLight`), **Explorer**
-  (`explore`), **Scribe** (`scribe`) or **Designer** (`designer`, images on OpenAI or Google
-  models only). In direct mode it works itself.
-- A **work request** (goal, scope, Done criteria) is the only handoff to a performer; the **work
-  report** returns the result, changed paths and the performer's own checks. The Conductor compares
-  each report with its Done criteria before reporting, and a **Verifier** checks the work when you ask.
-- Every performer belongs to a named domain. Agents run in the CLI their model selects (Antigravity, Codex or
+- Every chat is an **owner** (Main). It talks with you, plans, does small work itself and hands larger
+  parts to **helpers**: Build (`work`), Fix (`workLight`), Explore (`explore`), Docs (`scribe`) and
+  Image (`designer`, on OpenAI or Google models only). In delegation mode it hands over every change
+  and broader research.
+- A **work request** (goal, scope, Done criteria) is the only handoff to a helper; the **work
+  report** returns the result, changed paths and the helper's own checks. The owner compares each
+  report with its Done criteria before reporting, and a **Verify** helper checks the work when you ask.
+- Owners talk to each other directly: mention one by its session number, such as `@S003`.
+- Agents run in the CLI their model selects (Antigravity, Codex or
   Claude Code), with its existing login.
 
 ## Core features
@@ -48,9 +50,9 @@ key, MCP server or account connection is required. Python 3.10+ is required.
 
 The Agent Factory VS Code extension is optional. When the `agy` CLI is available, it
 installs or updates this plugin at the extension's semantic base version, and adds the
-Conductor chat and the Control Center.
+owner chats and the Control Center.
 
-![The Agent Factory VS Code extension: the Control Center shows performers by domain and the work report of one execution.](https://raw.githubusercontent.com/KoreanLeeChangHyun/agent-factory-vscode-extension/main/static/images/readme-control-center.png)
+![The Agent Factory VS Code extension: the owner window shows each owner by number with its request and its helpers.](https://raw.githubusercontent.com/KoreanLeeChangHyun/agent-factory-vscode-extension/main/static/images/readme-control-center.png)
 
 ## Document synchronization
 
